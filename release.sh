@@ -7,7 +7,7 @@
 # release must always carry index.json (that's how installed users get update notifications).
 set -euo pipefail
 cd "$(dirname "$0")"
-REPO="hassanziah-byte/subzone"
+REPO="hassanziah-byte/sub-d-zone"
 B="${BLENDER_EXE:-blender}"   # set BLENDER_EXE if blender is not on PATH
 export BLENDER_USER_RESOURCES="$PWD/.blender_isolated"   # never touch the real Blender profile
 
