@@ -162,7 +162,7 @@ sub = c.modifiers.new("Subdivision", "SUBSURF"); sub.levels, sub.render_levels =
 bpy.ops.subzone.setup()
 check(not sub.show_viewport and not sub.show_render, "existing Subdivision switched off")
 check(c.subzone.levels == 1 and c.subzone.render_levels == 3, "its levels copied")
-check([m.name for m in c.modifiers] == ["Subdivision", "SubZone"], "SubZone placed after it")
+check([m.name for m in c.modifiers] == ["Subdivision", "Sub D Zone"], "Sub D Zone placed after it")
 core.remove(c)
 check(sub.show_viewport and sub.show_render and core.get_mod(c) is None, "Remove gives it back")
 check(not any(ng.get(core.TAG) and ng.users == 0 for ng in bpy.data.node_groups),
@@ -352,6 +352,18 @@ check(len(ev(ad)) == 5 * 16 + 16, "viewport level caps adaptive pieces too")
 sa.mode = "PER_ZONE"; za.level = 3; sa.levels = 4
 check(core.face_level(ad, za) == 3, "Per-Zone mode uses the zone's own level, not adaptive")
 sa.mode = "SMOOTH_HARD"
+
+# ---------- legacy: a scene saved before the rename
+bpy.ops.mesh.primitive_cube_add()
+lg = bpy.context.active_object
+bpy.ops.subzone.setup()
+core.get_mod(lg).name = "SubZone"
+lg.subzone.node_group.name = "SubZone · " + lg.name
+check(core.get_mod(lg) is not None, "old 'SubZone' modifier still found")
+lg.subzone.levels = 1
+check([m.name for m in lg.modifiers] == ["Sub D Zone"], "old modifier renamed to 'Sub D Zone' on rebuild")
+check(lg.subzone.node_group.name.startswith("Sub D Zone · "), "old node group renamed")
+check(len(lg.modifiers) == 1, "no second modifier added")
 
 print("\n%d FAIL(S)" % len(fails) if fails else "\nALL PASS")
 sys.exit(1 if fails else 0)

@@ -1,4 +1,4 @@
-"""SubZone - control subdivision by material or by a selected part of the mesh."""
+"""Sub D Zone - control subdivision by material or by a selected part of the mesh."""
 import bpy
 from bpy.props import (BoolProperty, CollectionProperty, EnumProperty, FloatProperty,
                        IntProperty, PointerProperty, StringProperty)
@@ -95,7 +95,7 @@ class SUBZONE_SceneSettings(bpy.types.PropertyGroup):
 
 class SUBZONE_Settings(bpy.types.PropertyGroup):
     enabled: BoolProperty(name="Enabled", default=True, update=_update,
-                          description="Turn SubZone off without losing the zones")
+                          description="Turn Sub D Zone off without losing the zones")
     mode: EnumProperty(name="Mode", items=MODES, default="SMOOTH_HARD", update=_update)
     levels: IntProperty(name="Viewport", min=0, max=6, default=2, update=_update,
                         description="Viewport level (also caps zone levels in the viewport)")
@@ -152,8 +152,8 @@ def _active_zone(obj):
 
 class SUBZONE_OT_setup(bpy.types.Operator):
     bl_idname = "subzone.setup"
-    bl_label = "Add SubZone"
-    bl_description = ("Add SubZone to the selected objects. An existing Subdivision modifier "
+    bl_label = "Add Sub D Zone"
+    bl_description = ("Add Sub D Zone to the selected objects. An existing Subdivision modifier "
                       "is switched off (not deleted) and its levels are copied")
     bl_options = {"REGISTER", "UNDO"}
 
@@ -170,7 +170,7 @@ class SUBZONE_OT_setup(bpy.types.Operator):
             core.rebuild(obj)
             if obj.subzone.replaced_mod:
                 replaced.append(obj.name)
-        msg = f"SubZone added to {len(objs)} object(s)"
+        msg = f"Sub D Zone added to {len(objs)} object(s)"
         if replaced:
             msg += f"; Subdivision switched off on {', '.join(replaced)} (levels copied)"
         self.report({"INFO"}, msg)
@@ -352,8 +352,8 @@ class SUBZONE_OT_move_zone(bpy.types.Operator):
 
 class SUBZONE_OT_remove(bpy.types.Operator):
     bl_idname = "subzone.remove"
-    bl_label = "Remove SubZone"
-    bl_description = ("Remove SubZone and its zones. A Subdivision modifier it switched off "
+    bl_label = "Remove Sub D Zone"
+    bl_description = ("Remove Sub D Zone and its zones. A Subdivision modifier it switched off "
                       "is switched back on")
     bl_options = {"REGISTER", "UNDO"}
 
@@ -371,7 +371,7 @@ class SUBZONE_OT_remove(bpy.types.Operator):
 
 class SUBZONE_OT_apply(bpy.types.Operator):
     bl_idname = "subzone.apply"
-    bl_label = "Apply SubZone"
+    bl_label = "Apply Sub D Zone"
     bl_description = "Bake the subdivision into the mesh. This changes the mesh for good"
     bl_options = {"REGISTER", "UNDO"}
 
@@ -383,14 +383,14 @@ class SUBZONE_OT_apply(bpy.types.Operator):
 
     def invoke(self, context, event):
         return context.window_manager.invoke_confirm(
-            self, event, title="Apply SubZone?",
+            self, event, title="Apply Sub D Zone?",
             message="The mesh is subdivided for good (Ctrl+Z still undoes it).",
             confirm_text="Apply")
 
     def execute(self, context):
         obj = context.active_object
         if not obj.subzone.enabled:
-            self.report({"WARNING"}, "SubZone is switched off; turn it on to apply")
+            self.report({"WARNING"}, "Sub D Zone is switched off; turn it on to apply")
             return {"CANCELLED"}
         core.apply(obj)
         return {"FINISHED"}
@@ -399,7 +399,7 @@ class SUBZONE_OT_apply(bpy.types.Operator):
 class SUBZONE_OT_copy_to_selected(bpy.types.Operator):
     bl_idname = "subzone.copy_to_selected"
     bl_label = "Copy to Selected"
-    bl_description = ("Copy SubZone settings and zones from the active object to the other "
+    bl_description = ("Copy Sub D Zone settings and zones from the active object to the other "
                       "selected objects. Their own zones are replaced. Face/edge zones need "
                       "identical topology; material zones need the material")
     bl_options = {"REGISTER", "UNDO"}
@@ -512,7 +512,7 @@ class SUBZONE_OT_rule_move(bpy.types.Operator):
 class SUBZONE_OT_apply_rules(bpy.types.Operator):
     bl_idname = "subzone.apply_rules"
     bl_label = "Apply Rules to Selected"
-    bl_description = ("Give every selected object one zone per matching material (adds SubZone "
+    bl_description = ("Give every selected object one zone per matching material (adds Sub D Zone "
                       "where missing). Zones you made or edited by hand are left alone")
     bl_options = {"REGISTER", "UNDO"}
 
@@ -569,8 +569,8 @@ class SUBZONE_UL_zones(bpy.types.UIList):
 class SUBZONE_PT_main(bpy.types.Panel):
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "SubZone"
-    bl_label = "SubZone"
+    bl_category = "Sub D Zone"
+    bl_label = "Sub D Zone"
 
     @classmethod
     def poll(cls, context):
@@ -588,7 +588,7 @@ class SUBZONE_PT_main(bpy.types.Panel):
         if s.node_group is None or core.get_mod(obj) is None:
             n = len(_targets(context))
             layout.operator("subzone.setup", icon="MOD_SUBSURF",
-                            text="Add SubZone" if n < 2 else f"Add SubZone to {n} Objects")
+                            text="Add Sub D Zone" if n < 2 else f"Add Sub D Zone to {n} Objects")
             if any(m.type == "SUBSURF" for m in obj.modifiers):
                 layout.label(text="Existing Subdivision will be switched off", icon="INFO")
             layout.label(text="Or use Rules below for one-click setup", icon="SORTALPHA")
@@ -670,7 +670,7 @@ class SUBZONE_PT_main(bpy.types.Panel):
 class SUBZONE_PT_rest(bpy.types.Panel):
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "SubZone"
+    bl_category = "Sub D Zone"
     bl_label = "Rest of Mesh"
     bl_parent_id = "SUBZONE_PT_main"
 
@@ -691,7 +691,7 @@ class SUBZONE_PT_rest(bpy.types.Panel):
 class SUBZONE_PT_advanced(bpy.types.Panel):
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "SubZone"
+    bl_category = "Sub D Zone"
     bl_label = "Advanced"
     bl_parent_id = "SUBZONE_PT_main"
     bl_options = {"DEFAULT_CLOSED"}
@@ -724,7 +724,7 @@ class SUBZONE_UL_rules(bpy.types.UIList):
 class SUBZONE_PT_rules(bpy.types.Panel):
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "SubZone"
+    bl_category = "Sub D Zone"
     bl_label = "Rules"
     bl_options = {"DEFAULT_CLOSED"}
 

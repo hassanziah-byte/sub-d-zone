@@ -1,8 +1,8 @@
 schema_version = "1.0.0"
 
 id = "subzone"
-version = "0.4.1-alpha"
-name = "SubZone"
+version = "0.4.2-alpha"
+name = "Sub D Zone"
 tagline = "Control subdivision by material or by a selected part of a mesh"
 maintainer = "hassanziah-byte"
 type = "add-on"

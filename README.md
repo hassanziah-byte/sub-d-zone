@@ -1,4 +1,4 @@
-# SubZone
+# Sub D Zone
 
 Control subdivision by **material** or by a **selected part of the mesh**: smooth the metal, keep the gem facets sharp, all on one object and without applying anything.
 
@@ -7,9 +7,9 @@ Requires Blender 5.3+.
 ## Install
 **Drag this link into any Blender 5.3+ window:**
 
-[![Drag into Blender to install](https://img.shields.io/badge/Drag%20into%20Blender-Install%20SubZone%200.4.1%20alpha-E87D0D?style=for-the-badge&logo=blender&logoColor=white)](https://github.com/hassanziah-byte/subzone/releases/download/v0.4.1-alpha/subzone-0.4.1-alpha.zip?repository=https%3A%2F%2Fgithub.com%2Fhassanziah-byte%2Fsubzone%2Freleases%2Flatest%2Fdownload%2Findex.json&blender_version_min=5.3.0)
+[![Drag into Blender to install](https://img.shields.io/badge/Drag%20into%20Blender-Install%20Sub%20D%20Zone%200.4.1%20alpha-E87D0D?style=for-the-badge&logo=blender&logoColor=white)](https://github.com/hassanziah-byte/subzone/releases/download/v0.4.1-alpha/subzone-0.4.1-alpha.zip?repository=https%3A%2F%2Fgithub.com%2Fhassanziah-byte%2Fsubzone%2Freleases%2Flatest%2Fdownload%2Findex.json&blender_version_min=5.3.0)
 
-> **First install: drag & drop twice.** The first drop asks to add the SubZone repository (and to allow online access if it's off); accept it. Drag the link in again and click **Install**. After that, Blender shows updates for SubZone like any other extension.
+> **First install: drag & drop twice.** The first drop asks to add the Sub D Zone repository (and to allow online access if it's off); accept it. Drag the link in again and click **Install**. After that, Blender shows updates for Sub D Zone like any other extension.
 >
 > Drag the button itself into Blender. Clicking it just downloads the zip, which you can then install manually (below).
 
@@ -19,7 +19,7 @@ Or download `subzone-<version>.zip` from
 
 ## How it works
 - **Zones**: each zone is a material, a set of faces you picked in Edit Mode, or a set of edges (ridges, rims, prong tips). Face and edge picks are saved on the mesh as attributes.
-- **Non-destructive**: zones drive one Geometry Nodes modifier, `SubZone`, which is rebuilt live whenever you change a setting.
+- **Non-destructive**: zones drive one Geometry Nodes modifier, `Sub D Zone`, which is rebuilt live whenever you change a setting.
 - **Overlap**: where zones overlap, the zone lower in the list wins.
 
 ## Modes
@@ -33,21 +33,21 @@ Or download `subzone-<version>.zip` from
 Faces in a Hard zone at **Hardness 1** are not subdivided at all (Advanced → *Don't Subdivide Hard Faces*, on by default). The shape is identical, because a fully sharp crease already cuts the subdivision into independent sides, but a faceted gem keeps its original polygon count instead of multiplying it by 4 per level. Live, the border has collinear T-junctions; they are invisible because the points lie exactly on the straight hard edge. **Apply** turns each hard face into one watertight n-gon that includes the border points. A Hardness below 1 has to round, so it is still subdivided.
 
 ## Rules (one click for a whole product line)
-Open the **Rules** panel and click **Jewelry Defaults** (gem names and transmissive materials → Hard; metals need no rule, Rest of Mesh keeps them smooth), or write your own rules: match by material name keywords, transmissive, metallic, or any material. The first matching rule wins. **Apply Rules to Selected** adds SubZone where it's missing and makes one zone per matching material. Re-applying updates rule-made zones; a zone you edit by hand is taken over and left alone from then on.
+Open the **Rules** panel and click **Jewelry Defaults** (gem names and transmissive materials → Hard; metals need no rule, Rest of Mesh keeps them smooth), or write your own rules: match by material name keywords, transmissive, metallic, or any material. The first matching rule wins. **Apply Rules to Selected** adds Sub D Zone where it's missing and makes one zone per matching material. Re-applying updates rule-made zones; a zone you edit by hand is taken over and left alone from then on.
 
 ## Edge zones
 In Edit Mode, select edges and click **From Edges**. Hard edges are creased and shaded sharp. **Pin Ends** keeps the end points of an open chain in place, so a single ridge or a prong tip keeps its full length. Closed loops such as a bezel rim stay smooth curves.
 
 ## Several objects
-**Add SubZone** and **Apply Rules** work on every selected object. **Copy to Selected** copies settings and zones from the active object. Material zones need the material on the target; face and edge zones need identical topology.
+**Add Sub D Zone** and **Apply Rules** work on every selected object. **Copy to Selected** copies settings and zones from the active object. Material zones need the material on the target; face and edge zones need identical topology.
 
 ## Use
-Find SubZone in the 3D Viewport sidebar (N) under the **SubZone** tab:
-1. **Add SubZone**. If the object already has a Subdivision modifier, it is switched off (not deleted) and its levels are copied.
+Find Sub D Zone in the 3D Viewport sidebar (N) under the **Sub D Zone** tab:
+1. **Add Sub D Zone**. If the object already has a Subdivision modifier, it is switched off (not deleted) and its levels are copied.
 2. Add zones: **Zone from Material** or **Zones for All Materials**, or Tab into Edit Mode and click **From Faces** or **From Edges**. In Edit Mode you can also **Assign**, **Remove** and **Select** for the active zone.
 3. Set each zone to **Smooth** or **Hard**. For Hard zones, **Hardness** below 1 rounds the edges slightly.
 4. **Rest of Mesh** sets what happens to faces that are in no zone.
-5. Under **Advanced**: **Apply** bakes the result into the mesh, and **Remove** deletes SubZone and switches any replaced Subdivision modifier back on.
+5. Under **Advanced**: **Apply** bakes the result into the mesh, and **Remove** deletes Sub D Zone and switches any replaced Subdivision modifier back on.
 
 ## Test
 ```

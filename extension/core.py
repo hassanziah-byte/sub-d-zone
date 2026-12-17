@@ -1,9 +1,11 @@
-"""SubZone core: builds the per-object Geometry Nodes tree from the zone list and manages
+"""Sub D Zone core: builds the per-object Geometry Nodes tree from the zone list and manages
 zone face attributes. No UI here."""
 import bpy
 import bmesh
 
-MOD_NAME = "SubZone"
+MOD_NAME = "Sub D Zone"
+OLD_MOD_NAMES = ("SubZone",)        # before the 0.4.2 rename: still found, renamed on use
+GROUP_PREFIX, OLD_GROUP_PREFIX = "Sub D Zone · ", "SubZone · "
 TAG = "subzone"                 # custom prop on node groups we own
 ATTR_PREFIX = "subzone_"        # face INT attributes for selection zones
 FLAT_ATTR = ".subzone_flat"     # temporary, removed again inside the tree
@@ -116,13 +118,18 @@ def zone_attr_remove(obj, name, domain="FACE"):
 
 # ------------------------------------------------------------------ modifier
 def get_mod(obj):
-    m = obj.modifiers.get(MOD_NAME)
-    return m if m is not None and m.type == "NODES" else None
+    for name in (MOD_NAME,) + OLD_MOD_NAMES:
+        m = obj.modifiers.get(name)
+        if m is not None and m.type == "NODES":
+            return m
+    return None
 
 
 def ensure_mod(obj):
     s = obj.subzone
     mod = get_mod(obj)
+    if mod is not None and mod.name != MOD_NAME:       # scene from before the rename
+        mod.name = MOD_NAME
     if mod is None:
         mod = obj.modifiers.new(MOD_NAME, "NODES")
         mod.show_on_cage = False
@@ -139,9 +146,11 @@ def ensure_mod(obj):
                 bpy.ops.object.modifier_move_to_index(modifier=MOD_NAME, index=i + 1)
     ng = s.node_group
     if ng is None or not ng.get(TAG):
-        ng = bpy.data.node_groups.new(f"SubZone · {obj.name}", "GeometryNodeTree")
+        ng = bpy.data.node_groups.new(f"{GROUP_PREFIX}{obj.name}", "GeometryNodeTree")
         ng[TAG] = True
         s.node_group = ng
+    if ng.name.startswith(OLD_GROUP_PREFIX):
+        ng.name = GROUP_PREFIX + ng.name[len(OLD_GROUP_PREFIX):]
     mod.node_group = ng
     return mod
 
@@ -150,7 +159,7 @@ def shared_elsewhere(obj, ng):
     for o in bpy.data.objects:
         if o is obj:
             continue
-        m = o.modifiers.get(MOD_NAME)
+        m = get_mod(o)
         if m is not None and getattr(m, "node_group", None) is ng:
             return True
     return False
@@ -372,7 +381,7 @@ def rebuild(obj, for_apply=False):
     ng = s.node_group
     if shared_elsewhere(obj, ng):        # duplicated object: give it its own tree
         ng = ng.copy()
-        ng.name = f"SubZone · {obj.name}"
+        ng.name = f"{GROUP_PREFIX}{obj.name}"
         s.node_group = ng
         mod.node_group = ng
 
@@ -567,7 +576,7 @@ def rebuild(obj, for_apply=False):
             sd.inputs["UV Smooth"].default_value = MENU_NAMES[s.uv_smooth]
             sd.inputs["Boundary Smooth"].default_value = MENU_NAMES[s.boundary_smooth]
         except Exception as e:  # menu item names changed: keep node defaults
-            print("SubZone: menu socket:", e)
+            print("Sub D Zone: menu socket:", e)
         return sd.outputs["Mesh"]
 
     if len(zone_levels(obj)) > 1:          # Per-Zone mode or adaptive hardness
@@ -819,7 +828,7 @@ SETTING_SKIP = ("zones", "index", "next_id", "node_group", "replaced_mod", "repl
 
 
 def copy_zones(src, dst):
-    """Copy SubZone settings + zones from src to dst (both in object mode).
+    """Copy Sub D Zone settings + zones from src to dst (both in object mode).
     Material zones need the material on dst; selection/edge zones need the same
     face/edge count. Returns names of zones that were skipped."""
     a, d = src.subzone, dst.subzone
