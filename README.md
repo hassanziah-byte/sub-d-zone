@@ -2,9 +2,16 @@
 
 Control subdivision by **material** or by a **selected part of the mesh**: smooth the metal, keep the gem facets sharp, all on one object and without applying anything.
 
+Requires Blender 5.3+.
+
 ## Install
-Drag this link into Blender 5.3+ (you get update notifications too):
-[SubZone 0.4.1-alpha](https://github.com/hassanziah-byte/subzone/releases/download/v0.4.1-alpha/subzone-0.4.1-alpha.zip?repository=https%3A%2F%2Fgithub.com%2Fhassanziah-byte%2Fsubzone%2Freleases%2Flatest%2Fdownload%2Findex.json&blender_version_min=5.3.0)
+**Drag this link into any Blender 5.3+ window:**
+
+[![Drag into Blender to install](https://img.shields.io/badge/Drag%20into%20Blender-Install%20SubZone%200.4.1%20alpha-E87D0D?style=for-the-badge&logo=blender&logoColor=white)](https://github.com/hassanziah-byte/subzone/releases/download/v0.4.1-alpha/subzone-0.4.1-alpha.zip?repository=https%3A%2F%2Fgithub.com%2Fhassanziah-byte%2Fsubzone%2Freleases%2Flatest%2Fdownload%2Findex.json&blender_version_min=5.3.0)
+
+> **First install: drag & drop twice.** The first drop asks to add the SubZone repository (and to allow online access if it's off); accept it. Drag the link in again and click **Install**. After that, Blender shows updates for SubZone like any other extension.
+>
+> Drag the button itself into Blender. Clicking it just downloads the zip, which you can then install manually (below).
 
 Or download `subzone-<version>.zip` from
 [Releases](https://github.com/hassanziah-byte/subzone/releases) and use
