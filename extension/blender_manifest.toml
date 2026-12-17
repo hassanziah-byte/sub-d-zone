@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+
+id = "subzone"
+version = "0.4.1-alpha"
+name = "SubZone"
+tagline = "Control subdivision by material or by a selected part of a mesh"
+maintainer = "hassanziah-byte"
+type = "add-on"
+
+blender_version_min = "5.3.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+tags = ["Mesh", "Modeling", "Geometry Nodes"]
