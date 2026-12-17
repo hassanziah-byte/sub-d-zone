@@ -2,6 +2,14 @@
 
 Control subdivision by **material** or by a **selected part of the mesh**: smooth the metal, keep the gem facets sharp, all on one object and without applying anything.
 
+## Install
+Drag this link into Blender 5.3+ (you get update notifications too):
+[SubZone 0.4.1-alpha](https://github.com/hassanziah-byte/subzone/releases/download/v0.4.1-alpha/subzone-0.4.1-alpha.zip?repository=https%3A%2F%2Fgithub.com%2Fhassanziah-byte%2Fsubzone%2Freleases%2Flatest%2Fdownload%2Findex.json&blender_version_min=5.3.0)
+
+Or download `subzone-<version>.zip` from
+[Releases](https://github.com/hassanziah-byte/subzone/releases) and use
+*Edit › Preferences › Get Extensions › Install from Disk*.
+
 ## How it works
 - **Zones**: each zone is a material, a set of faces you picked in Edit Mode, or a set of edges (ridges, rims, prong tips). Face and edge picks are saved on the mesh as attributes.
 - **Non-destructive**: zones drive one Geometry Nodes modifier, `SubZone`, which is rebuilt live whenever you change a setting.
